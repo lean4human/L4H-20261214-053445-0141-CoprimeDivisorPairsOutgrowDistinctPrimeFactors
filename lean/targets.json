@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2861132e37cf7c4b8f11d61ffd8bbe6798999e48c42c7677f9c7d46dfdbe34e9",
-      "source": {
-        "revision": "0c5f5c0cbc6b12946601a92de1ef1ab67fe002df",
-        "path": "README.md",
-        "sha256": "2fac8fcfcca994cb94f94c165cd9a829c8c76958eb4aa02ce0dad6bacdb90902",
-        "authors": [
-          "Paul Erdős",
-          "R. R. Hall"
-        ],
-        "locator": "Printed p. 483, the paragraph ending with the density-zero exception for the ratio. The counting function is defined on printed p. 480.",
-        "prior_credit": "Paul Erdős and R. R. Hall defined the counting function and posed this question in their 1978 paper."
-      },
       "reading": {
         "en": {
           "statement": "Does the ratio $\\tau_\\perp(n)/\\omega(n)$ tend to infinity on a set of positive integers of natural density one? Equivalently, for every real number $C$, does the set of positive integers $n$ satisfying $\\tau_\\perp(n)\\le C\\,\\omega(n)$ have natural density zero?",
@@ -36,7 +23,44 @@
           "title": "相邻互素因子对的数量与不同素因子个数之比的增长",
           "value": "形式化明确了「几乎所有」的自然密度含义，并用每个固定实数阈值对应的例外集合刻画发散。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=0 被正性条件排除。n=1 的两项计数均为零，是否保留该点不改变密度。x=0 的单个函数值不影响极限，上游 [0,x) 的端点差也随 1/x 消失。",
+        "correspondence": {
+          "conclusion": "每个固定阈值的例外集具有自然密度零，等价于存在一个共同的密度一集合且比值沿该集合趋于正无穷。",
+          "correspondence": "以正的素因子数作交叉相乘，再对递增的整数阈值坏点族分段取补集，即可核对双向等价。冻结的 Lean 命题采用正向。",
+          "definitions": "f 计数按大小排序的正因子表中互素的连续两项，ν 计数不同素因子。Lean 用有界相邻索引、Nat.Coprime 和 n.primeFactors.card 表达两者。",
+          "hypotheses": "n 是任意正整数，原比值取 n≥2。对每个固定实数 C 考察例外点，截点 x 取趋向无穷的自然数。",
+          "reviewer": "site-review-tx5uOQqFJ4ni4Je_ULIsKR_r-eFva_Kk3eT1q-mcYeo",
+          "scope": "覆盖原问的完整密度一比值结论。当年小固定倍数的判断是部分进展，1989 年密度一下界与 Hardy–Ramanujan 的正常阶组合后支持完整肯定答案。",
+          "source_statement": "Erdős 与 Hall 1978 年期刊版印本第 483 页询问，撇开密度为零的整数之后，f(n)/ν(n) 是否趋于无穷。题面与固定索引均对应 E1100 第一问。"
+        },
+        "dependencies": "冻结目标直接 import Mathlib。Formal Conjectures 的固定版本提供独立的声明对照和其 HasDensity 定义。书面肯定答案依赖 Erdős–Tenenbaum 推论 2 的下界与 Hardy–Ramanujan 定理 B″。",
+        "domains": "因子及索引取自然数，阈值、比较和密度比例取实数。有界的正整数窗口内没有平方自由限制。原比值仅在素因子数为正时运算。",
+        "evidence": {
+          "audit_sha256": "f0733be0b077620aca45c9c1e9428d2733368d677ec5cb2e49b8d96be81605c4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3ec8220317483a349755544b18f5d922864aec667a028a4088db72f5f7a3072f"
+        },
+        "nonvacuity": "例如 n=12 有三个相邻互素因子对和两个不同素因子，等号阈值 3/2 实际把它纳入例外集。真正要求是对每个固定阈值控制所有充分大截点的例外比例。",
+        "preparer": "site-publication-0c5f5c0cbc6b12946601a92de1ef1ab67fe002df",
+        "reviewer": "site-review-tx5uOQqFJ4ni4Je_ULIsKR_r-eFva_Kk3eT1q-mcYeo",
+        "source_sha256": "2fac8fcfcca994cb94f94c165cd9a829c8c76958eb4aa02ce0dad6bacdb90902",
+        "target_digest": "2861132e37cf7c4b8f11d61ffd8bbe6798999e48c42c7677f9c7d46dfdbe34e9"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "R. R. Hall"
+        ],
+        "locator": "Printed p. 483, the paragraph ending with the density-zero exception for the ratio. The counting function is defined on printed p. 480.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and R. R. Hall defined the counting function and posed this question in their 1978 paper.",
+        "revision": "0c5f5c0cbc6b12946601a92de1ef1ab67fe002df",
+        "sha256": "2fac8fcfcca994cb94f94c165cd9a829c8c76958eb4aa02ce0dad6bacdb90902"
+      },
+      "state": "ready",
+      "target_digest": "2861132e37cf7c4b8f11d61ffd8bbe6798999e48c42c7677f9c7d46dfdbe34e9"
     }
   }
 }
