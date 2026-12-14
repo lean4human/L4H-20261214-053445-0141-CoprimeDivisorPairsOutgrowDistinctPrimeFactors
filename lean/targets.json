@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-053445-0141-CoprimeDivisorPairsOutgrowDistinctPrimeFactors",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2861132e37cf7c4b8f11d61ffd8bbe6798999e48c42c7677f9c7d46dfdbe34e9",
+      "source": {
+        "revision": "5903f42fb01ac0ea056e322916128788363c06d6",
+        "path": "README.md",
+        "sha256": "c68fc2c511f55e8bbc4d6fdf4425005bb796b2932f5e73c5f8d790adf91134c7",
+        "authors": [
+          "Paul Erdős",
+          "R. R. Hall"
+        ],
+        "locator": "Printed p. 483, the paragraph ending with the density-zero exception for the ratio. The counting function is defined on printed p. 480.",
+        "prior_credit": "Paul Erdős and R. R. Hall defined the counting function and posed this question in their 1978 paper."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the ratio $\\tau_\\perp(n)/\\omega(n)$ tend to infinity on a set of positive integers of natural density one? Equivalently, for every real number $C$, does the set of positive integers $n$ satisfying $\\tau_\\perp(n)\\le C\\,\\omega(n)$ have natural density zero?",
+          "title": "Growth of the Ratio of Coprime Consecutive Divisor Pairs to Distinct Prime Factors",
+          "value": "The formal statement specifies the natural-density meaning of almost all and expresses divergence through exceptional sets for each fixed real threshold."
+        },
+        "zh": {
+          "statement": "是否存在一个自然密度为一的正整数集合，使得 $n$ 沿这个集合趋于无穷时，$\\tau_\\perp(n)/\\omega(n)$ 趋于无穷？等价地，对每个实数 $C$，满足 $\\tau_\\perp(n)\\le C\\,\\omega(n)$ 的正整数 $n$ 所成的集合是否具有自然密度零？",
+          "title": "相邻互素因子对的数量与不同素因子个数之比的增长",
+          "value": "形式化明确了「几乎所有」的自然密度含义，并用每个固定实数阈值对应的例外集合刻画发散。"
+        }
+      }
+    }
+  }
 }
