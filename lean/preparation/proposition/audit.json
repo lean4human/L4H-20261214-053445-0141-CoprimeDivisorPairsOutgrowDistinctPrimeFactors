@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时因子表只有 1，Fin 0 为空。若 m≥2，最后一次读取的零基索引为 m−1，仍在因子表的有限范围内。",
+      "clause": "ordered-positive-divisors",
+      "conclusion": "若因子总数为 m，Fin (m−1) 给出零基索引 0 至 m−2，分别读取第 i 和第 i+1 项。这恰好覆盖从首个因子到末个因子的所有相邻位置。",
+      "definitions": "对 n>0，n.divisors 的元素就是它的全部正因子。Nat.nth 按自然数的大小枚举满足整除谓词的数，零基第 i 项对应纸面的 d_{i+1}。",
+      "dependencies": "Mathlib 的 Nat.divisors 提供有限计数，Nat.nth 提供有序枚举。固定 Formal Conjectures 第 49–51 行使用同一索引方式。",
+      "hypotheses": "外层计数条件 0 < n 排除了零。自然数 0 只有整除自身时才可能出现在整除枚举中，正整数 n 的枚举从 1 开始并以 n 结束。",
+      "nonvacuity": "例如 n=12 的因子表为 1、2、3、4、6、12，索引覆盖五个相邻位置，包含首对和末对。",
+      "quantifiers": "固定任意正整数 n 后，索引遍历它的有限因子表。相同的规则适用于每个正整数，包括具有重复素因子的整数。",
+      "scope_and_credit": "Erdős 与 Hall 1978 年印本第 479 页引言给出递增因子表，第 480 页在其上定义 f。本条覆盖录入定义中的排序与索引。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个因子时计数为零。有两个因子时唯一一对为 1 与该素数，故计数为一。零在例外集的计数域外。",
+      "clause": "coprime-consecutive-pairs",
+      "conclusion": "所得自然数 tauPerp n 对每个正整数等于题面的 τ⊥(n)，也等于 1978 年印本第 480 页定义的 f(n)。",
+      "definitions": "Finset.univ 枚举有限索引，filter 保留 Nat.Coprime 成立的位置，card 求其数目。Nat.Coprime 对自然数表示最大公因数为一。",
+      "dependencies": "有限索引与 Nat.Coprime 的可判定性足以定义筛选。固定 Formal Conjectures 第 49–51 行给出同一计数表达式。",
+      "hypotheses": "正性来自使用处的 0 < n。互素测试施加于整个因子表中的连续两项，允许因子的素因子出现高次幂。",
+      "nonvacuity": "例如 n=12 的五对中，(1,2)、(2,3)、(3,4) 通过筛选，另两对有公因子，结果为三。",
+      "quantifiers": "对每个 n，逐一检查全部相邻位置的两个因子。计数对象是合格下标，每个下标贡献一次。",
+      "scope_and_credit": "1978 年第 480 页的 f、1989 年第 286 页的 f 和冻结稿的 τ⊥ 计数同一对象。第 483 页长度大于二的块是另一项提问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 的素因子集合为空，同时 tauPerp 1 为零。交叉相乘的条件会计入 1，单点的贡献至多为 1/x。",
+      "clause": "distinct-prime-divisors",
+      "conclusion": "冻结的实数因子表示原文 ν(n)，也就是双语稿的 ω(n)。例如 12 的不同素因子为 2 和 3，其基数是二。",
+      "definitions": "n.primeFactors 是素因子 Finset。card 把各素数计一次，随后把基数嵌入实数域供阈值乘法使用。",
+      "dependencies": "固定 1100.lean 的 variants.omega_le 中以 cardDistinctFactors_apply 和 List.card_toFinset 明确给出上游 ω n 与 n.primeFactors.card 的关系。",
+      "hypotheses": "对 n≥2 存在素因子，所以可在比值表述中除以正的 ω(n)。素数幂的指数不改变 Finset 中的元素个数。",
+      "nonvacuity": "在 n=2 时素因子基数为一，在 n=6 时为二，因此这个因子随样本 n 变化并实际参与阈值判断。",
+      "quantifiers": "对每个被计入截断范围的正整数 n，取该 n 自身所有不同素因子的数目。C 固定时仍允许这些素因子随 n 改变。",
+      "scope_and_credit": "1978 年第 479 页将 ν(n) 定义为不同素因子的数量。Hardy–Ramanujan 原文第 3.2 节定理 B″ 对同一个计数给出正常阶。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 给出 0≤C·0，对全体 C 成立。零不满足 0<n。x=0 的值与 atTop 极限无关。",
+      "clause": "quotient-domain",
+      "conclusion": "比值定义域上的坏点与 Lean 计入的正整数坏点至多相差 1，故二者密度为零的条件等价。",
+      "definitions": "在 ω(n)>0 时，τ⊥(n)/ω(n)≤C 与 Lean 主体中的交叉相乘不等式等价。Lean 的除法用于密度比例。",
+      "dependencies": "有限改动造成的计数误差除以 x 后趋于零。原稿两种语言都给出 n≥2，对应固定上游注释指出的 ω(1)=0。",
+      "hypotheses": "ω(n)>0 所需的 n≥2 来自比值定义域。Lean 的 0<n 允许单点 n=1，因此需要用有限点不影响密度这一事实作比较。",
+      "nonvacuity": "对 n≥2，乘以 ω(n) 不改变不等式方向。以 n=2 为例，比值为一，过不过筛直接随 C 是否至少为一决定。",
+      "quantifiers": "对每个固定实阈值 C 和各自然数截点 x，例外集中的 n 为 1≤n≤x。比值只对 n≥2 解释。",
+      "scope_and_credit": "本条解释原问比值及准入命题的交叉相乘形式。该域处理既保留全部正整数上的密度，又避免为 n=1 的比值指定数值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相等即计入例外。C<0 时，n≥2 的右端为负，非负的计数不会通过筛选。n=1 只增加有限误差。",
+      "clause": "fixed-real-threshold",
+      "conclusion": "目标要求每个固定 C 的坏点比例趋于零。目标的否定等价于存在某个固定实阈值，其坏点比例未趋于零。",
+      "definitions": "例外条件为小于或等于阈值乘不同素因子数。两个自然数计数都先嵌入实数域，之后进行实数乘法和比较。",
+      "dependencies": "定值 C 的比较使用实数序和乘法。固定上游声明同样把 ∀ C : ℝ 放在 HasDensity 之外，并使用小于或等于。",
+      "hypotheses": "单个例外集合的条件包括 n>0 和 n≤x，无平方自由、原始因子个数下界或对 C 的正性限制。",
+      "nonvacuity": "若改成每个 x 自选 C 就会改变命题。例如取窗口内所有比值的最大值会使整个正整数窗口都落在例外集合中。",
+      "quantifiers": "C 是极限外层的任意实数。给定 C 后先固定一个例外集合，再让 x 趋于无穷。极限的起始截点可依赖 C 和误差容限。",
+      "scope_and_credit": "Erdős 与 Hall 1978 年第 483 页关于比值的最后一句确定该阈值族。Erdős Problems 1100 的第一问对应这部分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=0 时集合为空，atTop 只约束充分大的截点。将区间由 [0,x) 改成 [1,x] 的比例误差至多 2/x。",
+      "clause": "natural-density-zero",
+      "conclusion": "冻结式恰为正整数自然密度零的定义。上游 HasDensity 用 [0,x)，分母同为 x，两区间相差至多两个端点。",
+      "definitions": "Set.ncard 计数包含在 1 至 x 中的有限集合，先转成实数再除以 x。atTop 和零的实数邻域给出自然数截点上的通常极限。",
+      "dependencies": "Mathlib 提供 Set.ncard、实数强制转换和 Filter.Tendsto。固定上游 Density.lean 第 42–44、91–93 行给出端点与分母的比较依据。",
+      "hypotheses": "0<n 与 n≤x 共同保证窗口内只有 x 个正整数，故实际的分子始终有限。x≥1 时分母就是正整数窗口的大小。",
+      "nonvacuity": "比例可取任意由实际计数产生的有理值。例如若窗口中每个正整数都满足条件，则比例为一，极限要求会失败。",
+      "quantifiers": "每个 C 对应一个比例函数，x 沿自然数取任意充分大的截点。极限等价于每个正误差容限之后的全部比例都落在零的相应邻域。",
+      "scope_and_credit": "这一极限对应原文 density 0 和 1989 年论文第 286 页所定义的密度一补集。没有借助其他加权密度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "略去 n=1 和第一个截点之前的整数不影响密度。证明对任意实数 C 可取自然数 k≥C，保留的点严格大于 k。",
+      "clause": "density-one-divergence",
+      "conclusion": "在区间 [N_k,N_{k+1}) 只保留 E_k 外的 n。若 x 在第 j 段，剔除的点除有限开头外均属于 E_j，比例趋于零。所得单一集合上比值趋于无穷。反向由密度一集合的补集加上有限开头控制每个固定阈值。",
+      "definitions": "在 n≥2 上令 E_k 为比值至多 k 的集合，取正整数阈值 k，则 E_k 随 k 递增。自然数阈值在实数中向上无界。",
+      "dependencies": "等价性使用坏点族的单调性与有限开头的误差。1989 年推论 2 和 Hardy–Ramanujan 定理给出该命题肯定方向的文献根据。",
+      "hypotheses": "对每个 k 由密度零择严格递增的 N_k，使 x≥N_k 时 E_k 的截断比例至多 2 的负 k 次方。可令首个截点至少为二。",
+      "nonvacuity": "构造得到的集合密度为一，因而无限。仅有无限多个大比值不足以满足这一结论，整除定义也没有自动提供这种密度。",
+      "quantifiers": "原问先要求存在一个共同的密度一集合，再要求对每个实阈值最终严格超过它。冻结式对每个阈值分别要求坏点密度零。",
+      "scope_and_credit": "证明 wishpool_target_prop 回答 1978 年第 483 页这一个比值问题。证明其否定会给出否定回答。实际文献支持肯定方向，逐点上界、极值和均值提问各有各的范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3ec8220317483a349755544b18f5d922864aec667a028a4088db72f5f7a3072f",
+  "repository": "lean4human/L4H-20261214-053445-0141-CoprimeDivisorPairsOutgrowDistinctPrimeFactors",
+  "reviewer_operation": "site-review-tx5uOQqFJ4ni4Je_ULIsKR_r-eFva_Kk3eT1q-mcYeo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1978 年期刊版印本第 483 页的原句是“Perhaps f(n)/ν(n)→∞ if one disregards a sequence of density 0.” 第 479 页定义 ν，第 480 页定义 f。冻结稿完整保留这一独立是非问。原文只指出等号及一小段固定倍数的例外集密度零，全文未给出任意实阈值的答案。对 n≥2，ω(n)>0，坏点可等价地用交叉相乘定义。若每个自然数阈值 k 的坏点集 E_k 密度零，可取严格递增的 N_k，使对 x≥N_k，E_k 的截断比例至多 2 的负 k 次方。在 [N_k,N_{k+1}) 保留 E_k 外的整数。x 落在第 j 段时，剔除的点除首段以前的有限个点外均属于 E_j，所以剔除比例趋于零。保留集合上的比值最终超过任意固定 C。反向由密度一集合的补集和有限开头控制每个 E_C。Erdős 与 Tenenbaum 1989 年印本第 286 页的 p.p. 表示密度一，同页 f 的定义吻合。第 288 页推论 2 式 (1.12) 给出下界。取 δ=(log 3−1)/2>0，则在密度一集合上最终有 f(n)≥(log n)^δ。Hardy–Ramanujan 1917 年第 3.2 节定理 B″ 给出不同素因子数的正常阶，在另一密度一集合上最终有 ω(n)≤2 log log n。两个集合相交仍具密度一，其上比值至少为 (log n)^δ/(2 log log n)，趋于无穷，因而完整回答肯定方向。1989 年结论的上界、相邻的逐点上界猜想、平方自由极值和均值问题均无须作为该推导的前提。",
+  "source_digest": "2fac8fcfcca994cb94f94c165cd9a829c8c76958eb4aa02ce0dad6bacdb90902",
+  "target_id": "proposition"
+}
